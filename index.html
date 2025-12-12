@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabay sa Anti-Allergy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            min-height: 100vh;
+            padding: 1%;
+            color: #2e7d32;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+            color: white;
+            padding: 12px 1%;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .header p {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f1f8e9;
+            border-bottom: 2px solid #c5e1a5;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px 5px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            font-size: 12px;
+            font-weight: 500;
+            color: #558b2f;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            min-width: 70px;
+        }
+
+        .tab.active {
+            background: white;
+            color: #2e7d32;
+            border-bottom: 3px solid #4caf50;
+        }
+
+        .content {
+            padding: 1%;
+            max-height: calc(100vh - 180px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: #f9fbe7;
+            border-left: 4px solid #8bc34a;
+            padding: 10px 1%;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            font-size: 14px;
+            color: #33691e;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+        }
+
+        .card h3::before {
+            content: '●';
+            margin-right: 6px;
+            color: #8bc34a;
+        }
+
+        .card p, .card ul {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #558b2f;
+        }
+
+        .card ul {
+            margin-left: 15px;
+            margin-top: 5px;
+        }
+
+        .card li {
+            margin-bottom: 4px;
+        }
+
+        .warning {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+        }
+
+        .warning h3 {
+            color: #e65100;
+        }
+
+        .warning h3::before {
+            color: #ff9800;
+        }
+
+        .info {
+            background: #e3f2fd;
+            border-left-color: #2196f3;
+        }
+
+        .info h3 {
+            color: #0d47a1;
+        }
+
+        .info h3::before {
+            color: #2196f3;
+        }
+
+        .medicine-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .medicine-item {
+            background: white;
+            border: 2px solid #c5e1a5;
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .medicine-item h4 {
+            font-size: 13px;
+            color: #2e7d32;
+            margin-bottom: 4px;
+        }
+
+        .medicine-item p {
+            font-size: 11px;
+            color: #689f38;
+        }
+
+        .emergency-btn {
+            background: linear-gradient(135deg, #f44336 0%, #e53935 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 10px;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(244,67,54,0.3);
+            transition: transform 0.2s;
+        }
+
+        .emergency-btn:active {
+            transform: scale(0.98);
+        }
+
+        .symptom-checker {
+            background: white;
+            border: 2px solid #81c784;
+            border-radius: 8px;
+            padding: 10px 1%;
+            margin-bottom: 10px;
+        }
+
+        .symptom-option {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            margin: 5px 0;
+            background: #f1f8e9;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .symptom-option:active {
+            background: #c5e1a5;
+        }
+
+        .symptom-option input {
+            margin-right: 8px;
+        }
+
+        .symptom-option label {
+            font-size: 12px;
+            color: #558b2f;
+            cursor: pointer;
+        }
+
+        .result-box {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            padding: 12px 1%;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: slideDown 0.4s;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 500px; }
+        }
+
+        .result-box h4 {
+            font-size: 13px;
+            color: #2e7d32;
+            margin-bottom: 6px;
+        }
+
+        .result-box p {
+            font-size: 12px;
+            color: #558b2f;
+            line-height: 1.5;
+        }
+
+        .footer {
+            background: #f1f8e9;
+            padding: 10px 1%;
+            text-align: center;
+            font-size: 10px;
+            color: #689f38;
+            border-top: 2px solid #c5e1a5;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f8e9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #8bc34a;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌿 Gabay sa Anti-Allergy</h1>
+            <p>Kumpleto at Mabilis na Tulong para sa mga Allergy</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('home')">Home</button>
+            <button class="tab" onclick="showSection('symptoms')">Sintomas</button>
+            <button class="tab" onclick="showSection('medicines')">Gamot</button>
+            <button class="tab" onclick="showSection('prevention')">Prevention</button>
+            <button class="tab" onclick="showSection('emergency')">Emergency</button>
+        </div>
+
+        <div class="content">
+            <!-- HOME SECTION -->
+            <div id="home" class="section active">
+                <div class="card">
+                    <h3>Ano ang Allergy?</h3>
+                    <p>Ang allergy ay reaksyon ng ating immune system sa mga bagay na karaniwan ay hindi nakakasama tulad ng pollen, alikabok, pagkain, at iba pa. Ang mga reaksyon ay maaaring mula sa simple na pantal hanggang sa seryosong hirap sa paghinga.</p>
+                </div>
+
+                <div class="card info">
+                    <h3>Mga Karaniwang Allergen sa Pilipinas</h3>
+                    <ul>
+                        <li>Alikabok at dust mites</li>
+                        <li>Pollen mula sa mga puno at damo</li>
+                        <li>Balahibo ng mga alaga (aso, pusa)</li>
+                        <li>Amag at fungus</li>
+                        <li>Kagat ng lamok at ibang insekto</li>
+                        <li>Seafood (hipon, alimango, talangka)</li>
+                        <li>Itlog, gatas, at mani</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Bakit Maraming Allergy sa Pilipinas?</h3>
+                    <ul>
+                        <li>Mainit at maalinsangan ang klima - nagpapalakas ng dust mites</li>
+                        <li>Mataas ang pollution sa mga lungsod</li>
+                        <li>Maraming insekto dahil sa tropical climate</li>
+                        <li>Amag dahil sa humidity at tag-ulan</li>
+                        <li>Maraming seafood sa diet ng mga Pilipino</li>
+                        <li>Air conditioning at saradong mga gusali</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h3>Mga Mito at Katotohanan</h3>
+                    <ul>
+                        <li><strong>Mito:</strong> "Mawawala rin ang allergy pag tumanda"<br><strong>Katotohanan:</strong> Hindi totoo. Pwedeng manatili o lumala pa</li>
+                        <li><strong>Mito:</strong> "Allergy ay dahil sa mahinang immune system"<br><strong>Katotohanan:</strong> Sobrang aktibo ang immune system sa allergy</li>
+                        <li><strong>Mito:</strong> "Huwag maligo pag may allergy"<br><strong>Katotohanan:</strong> Makakatulong ang maligo para alisin ang allergens</li>
+                        <li><strong>Mito:</strong> "Lahat ng gamot ay safe"<br><strong>Katotohanan:</strong> May side effects lahat. Konsulta sa doktor</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Paano Nagsisimula ang Allergy?</h3>
+                    <p>Ang allergy ay nagsisimula sa "sensitization" - kung saan nakikita ng ating immune system ang isang substance (allergen) at nag-develop ng allergic response. Maaaring mangyari ito kahit nagamit mo na dati ang substance nang walang problema.</p>
+                    <p style="margin-top: 6px;"><strong>Mga Salik na Nakaka-apekto:</strong></p>
+                    <ul>
+                        <li>Genetics - kung may allergy ang magulang</li>
+                        <li>Environment - pollution, smoke, chemicals</li>
+                        <li>Age - mas mataas ang risk sa mga bata</li>
+                        <li>Ibang allergy o asthma</li>
+                    </ul>
+                </div>
+
+                <div class="card warning">
+                    <h3>⚠️ Kailan Kailangan Kumunsulta sa Doktor</h3>
+                    <ul>
+                        <li>Hirap sa paghinga</li>
+                        <li>Pamamaga ng lalamunan o dila</li>
+                        <li>Mabilis na pagpintig ng puso</li>
+                        <li>Pagkahilo o pagkawala ng malay</li>
+                        <li>Pantal sa buong katawan</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h3>Mga Specialist na Maaaring Konsultahin</h3>
+                    <ul>
+                        <li><strong>Allergologist:</strong> Expert sa lahat ng uri ng allergy</li>
+                        <li><strong>Dermatologist:</strong> Para sa skin allergies</li>
+                        <li><strong>Pulmonologist:</strong> Para sa respiratory allergies</li>
+                        <li><strong>ENT Doctor:</strong> Para sa sipon at allergic rhinitis</li>
+                        <li><strong>Immunologist:</strong> Para sa immune system issues</li>
+                    </ul>
+                </div>
+
+                <button class="emergency-btn" onclick="showSection('emergency')">
+                    🚨 Emergency Hotline
+                </button>
+            </div>
+
+            <!-- SYMPTOMS SECTION -->
+            <div id="symptoms" class="section">
+                <div class="card">
+                    <h3>Symptom Checker</h3>
+                    <p>Piliin ang mga sintomas na nararamdaman mo:</p>
+                </div>
+
+                <div class="symptom-checker">
+                    <div class="symptom-option" onclick="toggleSymptom(this)">
+                        <input type="checkbox" id="s1">
+                        <label for="s1">Pantal o kati sa balat</label>
+                    </div>
+                    <div class="symptom-option" onclick="toggleSymptom(this)">
+                        <input type="checkbox" id="s2">
+                        <label for="s2">Bahing at sipon</label>
+                    </div>
+                    <div class="symptom-option" onclick="toggleSymptom(this)">
+                        <input type="checkbox" id="s3">
+                        <label for="s3">Namumula at nangingingilid ang mata</label>
+                    </div>
+                    <div class="symptom-option" onclick="toggleSymptom(this)">
+                        <input type="checkbox" id="s4">
+                        <label for="s4">Ubo at hirap sa paghinga</label>
+                    </div>
+                    <div class="symptom-option" onclick="toggleSymptom(this)">
+                        <input type="checkbox" id="s5">
+                        <label for="s5">Pamamaga ng mukha, labi, o dila</label>
+                    </div>
+                    <div class="symptom-option" onclick="toggleSymptom(this)">
+                        <input type="checkbox" id="s6">
+                        <label for="s6">Sakit ng tiyan o pagtatae</label>
+                    </div>
+                    <div class="symptom-option" onclick="toggleSymptom(this)">
+                        <input type="checkbox" id="s7">
+                        <label for="s7">Pagdurugo sa ilong</label>
+                    </div>
+                    <div class="symptom-option" onclick="toggleSymptom(this)">
+                        <input type="checkbox" id="s8">
+                        <label for="s8">Sakit ng ulo o migraine</label>
+                    </div>
+                    <div class="symptom-option" onclick="toggleSymptom(this)">
+                        <input type="checkbox" id="s9">
+                        <label for="s9">Pagod o antok</label>
+                    </div>
+                    <div class="symptom-option" onclick="toggleSymptom(this)">
+                        <input type="checkbox" id="s10">
+                        <label for="s10">Pamamantal o namumula ang balat</label>
+                    </div>
+                </div>
+
+                <button class="emergency-btn" style="background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);" onclick="analyzeSymptoms()">
+                    Suriin ang Sintomas
+                </button>
+
+                <div class="result-box" id="symptomResult">
+                    <h4>Resulta ng Pagsusuri:</h4>
+                    <p id="resultText"></p>
+                </div>
+
+                <div class="card" style="margin-top: 15px;">
+                    <h3>Mga Uri ng Allergic Reaction</h3>
+                    <ul>
+                        <li><strong>Allergic Rhinitis:</strong> Bahing, sipon, nakabarang ilong</li>
+                        <li><strong>Allergic Conjunctivitis:</strong> Namumulang mata, kati</li>
+                        <li><strong>Atopic Dermatitis (Eczema):</strong> Pantal, tuyo at kati sa balat</li>
+                        <li><strong>Urticaria (Hives):</strong> Namamagang pantal na makati</li>
+                        <li><strong>Anaphylaxis:</strong> Malubhang reaksyon, emergency ito!</li>
+                        <li><strong>Contact Dermatitis:</strong> Reaksyon sa balat dahil sa hawakan</li>
+                        <li><strong>Food Allergy:</strong> Sakit ng tiyan, pagsusuka, pagtatae</li>
+                        <li><strong>Drug Allergy:</strong> Reaksyon sa gamot, pantal, lagnat</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h3>Timeline ng Allergic Reactions</h3>
+                    <ul>
+                        <li><strong>Immediate (0-2 oras):</strong> Pantal, hirap huminga, anaphylaxis</li>
+                        <li><strong>Delayed (2-6 oras):</strong> Sipon, lagnat, sakit ng katawan</li>
+                        <li><strong>Late Phase (6-24 oras):</strong> Namumula, pantal, inflammation</li>
+                        <li><strong>Chronic (days/weeks):</strong> Eczema, paulit-ulit na symptoms</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Sintomas Ayon sa Uri ng Allergen</h3>
+                    <p><strong>AIRBORNE (Hangin):</strong></p>
+                    <ul>
+                        <li>Bahing, sipon, nakabarang ilong</li>
+                        <li>Kati ng mata, luha</li>
+                        <li>Ubo at hirap huminga</li>
+                    </ul>
+                    <p style="margin-top: 8px;"><strong>FOOD (Pagkain):</strong></p>
+                    <ul>
+                        <li>Pangangati ng bibig at lalamunan</li>
+                        <li>Sakit ng tiyan, pagsusuka</li>
+                        <li>Pantal sa balat</li>
+                    </ul>
+                    <p style="margin-top: 8px;"><strong>INSECT (Kagat):</strong></p>
+                    <ul>
+                        <li>Pamamaga sa kinagat na lugar</li>
+                        <li>Kati at pamumula</li>
+                        <li>Posibleng anaphylaxis</li>
+                    </ul>
+                    <p style="margin-top: 8px;"><strong>CONTACT (Hawakan):</strong></p>
+                    <ul>
+                        <li>Pantal sa lugar na hinawakan</li>
+                        <li>Kati at pamumula</li>
+                        <li>Dry at cracked skin</li>
+                    </ul>
+                </div>
+
+                <div class="card warning">
+                    <h3>⚠️ Red Flags - Pumunta Agad sa Ospital</h3>
+                    <ul>
+                        <li>Biglang hirap huminga o wheezing</li>
+                        <li>Pamamaga ng leeg o lalamunan</li>
+                        <li>Mabagal o hindi marinig ang pulso</li>
+                        <li>Walang malay o nahihilo</li>
+                        <li>Namumutla o asul ang labi</li>
+                        <li>Matinding sakit ng dibdib</li>
+                        <li>Seizures o convulsions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MEDICINES SECTION -->
+            <div id="medicines" class="section">
+                <div class="card info">
+                    <h3>💊 Mga Gamot para sa Allergy</h3>
+                    <p>Konsultahin palagi ang doktor o parmasya bago uminom ng gamot.</p>
+                </div>
+
+                <h3 style="font-size: 14px; color: #2e7d32; margin: 10px 0 5px 0;">Antihistamines</h3>
+                <div class="medicine-grid">
+                    <div class="medicine-item">
+                        <h4>Cetirizine</h4>
+                        <p>Para sa bahing, sipon, kati</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Loratadine</h4>
+                        <p>Hindi nakaka-antok</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Chlorphenamine</h4>
+                        <p>Para sa kati at pantal</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Diphenhydramine</h4>
+                        <p>Mabilis na relief</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Fexofenadine</h4>
+                        <p>24-hour protection</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Desloratadine</h4>
+                        <p>Long-acting formula</p>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 14px; color: #2e7d32; margin: 15px 0 5px 0;">Nasal Sprays</h3>
+                <div class="medicine-grid">
+                    <div class="medicine-item">
+                        <h4>Mometasone</h4>
+                        <p>Para sa barado ilong</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Fluticasone</h4>
+                        <p>Anti-inflammatory</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Budesonide</h4>
+                        <p>Steroid nasal spray</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Oxymetazoline</h4>
+                        <p>Mabilis na ginhawa</p>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 14px; color: #2e7d32; margin: 15px 0 5px 0;">Eye Drops</h3>
+                <div class="medicine-grid">
+                    <div class="medicine-item">
+                        <h4>Ketotifen</h4>
+                        <p>Para sa allergic eyes</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Olopatadine</h4>
+                        <p>Kati at pamumula</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Naphazoline</h4>
+                        <p>Red eye relief</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Azelastine</h4>
+                        <p>Fast-acting drops</p>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 14px; color: #2e7d32; margin: 15px 0 5px 0;">Oral Corticosteroids</h3>
+                <div class="medicine-grid">
+                    <div class="medicine-item">
+                        <h4>Prednisone</h4>
+                        <p>Para sa matinding allergy</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Prednisolone</h4>
+                        <p>Short-term use only</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Methylprednisolone</h4>
+                        <p>Severe reactions</p>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 14px; color: #2e7d32; margin: 15px 0 5px 0;">Topical Creams & Ointments</h3>
+                <div class="medicine-grid">
+                    <div class="medicine-item">
+                        <h4>Hydrocortisone</h4>
+                        <p>Para sa kati at pantal</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Betamethasone</h4>
+                        <p>Strong steroid cream</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Calamine Lotion</h4>
+                        <p>Soothing relief</p>
+                    </div>
+                    <div class="medicine-item">
+                        <h4>Triamcinolone</h4>
+                        <p>Eczema treatment</p>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 15px;">
+                    <h3>Tamang Dosage ng Common Antihistamines</h3>
+                    <ul>
+                        <li><strong>Cetirizine:</strong> 10mg isang beses sa isang araw</li>
+                        <li><strong>Loratadine:</strong> 10mg isang beses sa isang araw</li>
+                        <li><strong>Chlorphenamine:</strong> 4mg kada 4-6 oras (max 24mg/day)</li>
+                        <li><strong>Diphenhydramine:</strong> 25-50mg kada 6-8 oras</li>
+                        <li><strong>Fexofenadine:</strong> 60mg dalawang beses o 180mg isang beses</li>
+                    </ul>
+                    <p style="margin-top: 6px; font-weight: 600;">⚠️ Ang dosage ay para sa adults. Para sa bata, konsultahin ang pediatrician.</p>
+                </div>
+
+                <div class="card info">
+                    <h3>Natural & Home Remedies</h3>
+                    <ul>
+                        <li><strong>Saline Nasal Rinse:</strong> Hugasan ang ilong gamit ang salt water</li>
+                        <li><strong>Honey:</strong> 1-2 kutsara para sa ubo (local honey is best)</li>
+                        <li><strong>Ginger Tea:</strong> Anti-inflammatory properties</li>
+                        <li><strong>Probiotics:</strong> Yogurt para sa gut health</li>
+                        <li><strong>Quercetin:</strong> Natural antihistamine (sibuyas, apple)</li>
+                        <li><strong>Vitamin C:</strong> Immune support (kalamansi, dalandan)</li>
+                        <li><strong>Steam Inhalation:</strong> Para sa congestion</li>
+                        <li><strong>Cold Compress:</strong> Para sa swelling</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Kailan Uminom ng Gamot</h3>
+                    <ul>
+                        <li><strong>Preventive:</strong> Uminom bago ma-expose sa allergen</li>
+                        <li><strong>Morning dose:</strong> Para sa buong araw na protection</li>
+                        <li><strong>Before bedtime:</strong> Para sa night-time symptoms</li>
+                        <li><strong>With food:</strong> Kung may stomach upset</li>
+                        <li><strong>Avoid alcohol:</strong> Kapag nag-antihistamine</li>
+                    </ul>
+                </div>
+
+                <div class="card warning" style="margin-top: 15px;">
+                    <h3>⚠️ Mga Babala</h3>
+                    <ul>
+                        <li>Basahin ang label ng gamot</li>
+                        <li>Sundin ang tamang dosis</li>
+                        <li>Huwag ituloy kung may side effects</li>
+                        <li>Iwasan kung buntis o nagpapasuso</li>
+                        <li>Konsultahin ang doktor kung may ibang sakit</li>
+                        <li>Huwag magmaneho kung nakaka-antok ang gamot</li>
+                        <li>Iwasan ang alcohol habang nag-gamot</li>
+                        <li>Tingnan ang expiry date</li>
+                    </ul>
+                </div>
+
+                <div class="card warning">
+                    <h3>Mga Side Effects na Bantayan</h3>
+                    <ul>
+                        <li><strong>Antihistamines:</strong> Antok, dry mouth, dizzy</li>
+                        <li><strong>Nasal Sprays:</strong> Nose bleed, irritation</li>
+                        <li><strong>Steroids:</strong> Weight gain, mood changes</li>
+                        <li><strong>Eye Drops:</strong> Blurred vision, stinging</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PREVENTION SECTION -->
+            <div id="prevention" class="section">
+                <div class="card">
+                    <h3>🛡️ Iwas Allergy sa Tahanan</h3>
+                    <ul>
+                        <li>Linisin ang bahay nang regular lalo na ang mga sulok</li>
+                        <li>Gamitin ang vacuum cleaner na may HEPA filter</li>
+                        <li>Labhan ang bedsheets at kumot bawat linggo sa mainit na tubig</li>
+                        <li>Gumamit ng aircon filter at palitan ito regularly</li>
+                        <li>Kontrolin ang humidity (40-50%)</li>
+                        <li>Alisin ang carpet kung kailangan</li>
+                        <li>Iwas amag - linisin agad ang basang lugar</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h3>Bedroom Allergy-Proofing</h3>
+                    <ul>
+                        <li>Gumamit ng allergen-proof pillow at mattress covers</li>
+                        <li>Labhan ang unan at beddings sa 60°C na tubig</li>
+                        <li>Alisin ang stuffed toys o labhan kada linggo</li>
+                        <li>Iwasan ang heavy curtains - mas maganda ang roller blinds</li>
+                        <li>Wag maglagay ng plants sa kwarto</li>
+                        <li>Linisin ang ilalim ng kama regularly</li>
+                        <li>Gumamit ng air purifier na may HEPA filter</li>
+                        <li>Iwasan ang pets sa bedroom</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Bathroom & Kitchen Tips</h3>
+                    <ul>
+                        <li><strong>Bathroom:</strong> Buksan ang exhaust fan habang naliligo</li>
+                        <li>Linisin ang shower curtain at tiles weekly</li>
+                        <li>Patuyuin ang wet areas agad</li>
+                        <li>Gumamit ng anti-mold products</li>
+                        <li><strong>Kitchen:</strong> Takpan ang basurahan at itapon daily</li>
+                        <li>Linisin ang ref at pantry ng tuwina</li>
+                        <li>Walang food debris sa countertops</li>
+                        <li>Ayusin ang gripo kung tumatulo</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🌱 Para sa Outdoor Allergies</h3>
+                    <ul>
+                        <li>Tingnan ang pollen count bago lumabas</li>
+                        <li>Manatili sa loob tuwing umaga (high pollen time)</li>
+                        <li>Magsuot ng sunglasses at face mask</li>
+                        <li>Maligo pagkatapos galing sa labas</li>
+                        <li>Isara ang bintana ng kotse at bahay</li>
+                        <li>Iwas maglaba sa labas pag mataas ang pollen</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h3>Seasonal Allergy Calendar (Philippines)</h3>
+                    <ul>
+                        <li><strong>Dry Season (Nov-May):</strong> Mataas ang dust at pollen</li>
+                        <li><strong>Hot Season (Mar-May):</strong> Peak ng grass pollen</li>
+                        <li><strong>Rainy Season (Jun-Oct):</strong> Mataas ang mold spores</li>
+                        <li><strong>Cool Months (Dec-Feb):</strong> Dust mites at indoor allergens</li>
+                    </ul>
+                    <p style="margin-top: 6px;">💡 Mag-preventive medication before peak seasons</p>
+                </div>
+
+                <div class="card">
+                    <h3>🍽️ Food Allergy Prevention</h3>
+                    <ul>
+                        <li>Basahin ang food labels nang mabuti</li>
+                        <li>Magtanong sa restaurant kung may allergen</li>
+                        <li>Magdala ng sariling gamot palagi</li>
+                        <li>Turuan ang pamilya at kaibigan tungkol sa allergy mo</li>
+                        <li>Mag-ingat sa cross-contamination sa kusina</li>
+                        <li>Magdala ng medical alert bracelet</li>
+                    </ul>
+                </div>
+
+                <div class="card warning">
+                    <h3>Cross-Contamination Prevention</h3>
+                    <ul>
+                        <li>Separate chopping boards para sa allergens</li>
+                        <li>Hugasan ang kamay at utensils mabuti</li>
+                        <li>Iwas shared containers ng pagkain</li>
+                        <li>Linisin ang cooking surfaces before use</li>
+                        <li>Store allergen-free foods separately</li>
+                        <li>Label containers ng malinaw</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>School & Work Allergy Management</h3>
+                    <ul>
+                        <li>Ipaalam sa teacher/boss ang allergy mo</li>
+                        <li>Magdala ng emergency medication</li>
+                        <li>May action plan kung may reaction</li>
+                        <li>Iwasan ang sharing ng food</li>
+                        <li>Clean desk at workspace regularly</li>
+                        <li>Request na allergen-free area kung kailangan</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h3>Pet Allergy Management</h3>
+                    <ul>
+                        <li>Paliguan ang pet weekly</li>
+                        <li>Brush sa labas ng bahay</li>
+                        <li>HEPA filter sa buong bahay</li>
+                        <li>Bawal pumasok sa bedroom ang pet</li>
+                        <li>Vacuum at mop daily</li>
+                        <li>Hugasan ang kamay after touching pets</li>
+                        <li>Consider hypoallergenic breeds</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Travel Tips para sa May Allergy</h3>
+                    <ul>
+                        <li>Magdala ng sapat na gamot + extra</li>
+                        <li>Research ng allergen sa destination</li>
+                        <li>Medical certificate kung international travel</li>
+                        <li>Know ang emergency numbers</li>
+                        <li>Book allergen-free hotel rooms</li>
+                        <li>Pack ng hypoallergenic bedding</li>
+                        <li>Bring translation card ng allergy mo</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h3>💡 Lifestyle Tips</h3>
+                    <ul>
+                        <li>Matulog nang sapat (7-8 oras)</li>
+                        <li>Uminom ng maraming tubig</li>
+                        <li>Kumain ng masustansyang pagkain</li>
+                        <li>Regular na ehersisyo</li>
+                        <li>Iwasan ang stress</li>
+                        <li>Huwag manigarilyo</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Mga Produktong Dapat Iwasan</h3>
+                    <ul>
+                        <li>Scented candles at air fresheners</li>
+                        <li>Strong perfumes at colognes</li>
+                        <li>Harsh cleaning chemicals</li>
+                        <li>Fabric softeners na may synthetic fragrances</li>
+                        <li>Aerosol sprays</li>
+                        <li>Smoking at secondhand smoke</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h3>Allergy-Friendly Cleaning Products</h3>
+                    <ul>
+                        <li>White vinegar - natural disinfectant</li>
+                        <li>Baking soda - deodorizer at cleaner</li>
+                        <li>Lemon juice - stain remover</li>
+                        <li>Castile soap - gentle cleaner</li>
+                        <li>Essential oils - natural fragrance (test first)</li>
+                        <li>Microfiber cloths - traps allergens better</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- EMERGENCY SECTION -->
+            <div id="emergency" class="section">
+                <div class="card warning">
+                    <h3>🚨 Emergency Signs - Tawagan Agad!</h3>
+                    <ul>
+                        <li>Hirap huminga o walang hininga</li>
+                        <li>Pamamaga ng lalamunan, dila, o mukha</li>
+                        <li>Mabagal o mabilis na pulso</li>
+                        <li>Pagkahilo o pagkalula</li>
+                        <li>Pagkawala ng malay</li>
+                        <li>Dugo sa suka o tae</li>
+                        <li>Malubhang pagdurugo</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>📞 Emergency Hotlines</h3>
+                    <ul>
+                        <li><strong>Emergency:</strong> 911</li>
+                        <li><strong>Red Cross:</strong> 143</li>
+                        <li><strong>NDRRMC:</strong> (02) 8911-1406</li>
+                        <li><strong>DOH Hotline:</strong> 1555</li>
+                        <li><strong>PGH Emergency:</strong> (02) 8554-8400</li>
+                        <li><strong>St. Luke's:</strong> (02) 8789-7700</li>
+                        <li><strong>Makati Med:</strong> (02) 8888-8999</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h3>🏥 First Aid para sa Anaphylaxis</h3>
+                    <ul>
+                        <li><strong>1.</strong> Tawagan agad ang 911</li>
+                        <li><strong>2.</strong> Gamitin ang epinephrine auto-injector kung mayroon</li>
+                        <li><strong>3.</strong> Ihiga ang pasyente - itaas ang paa</li>
+                        <li><strong>4.</strong> Huwag pakuluan ng ulo</li>
+                        <li><strong>5.</strong> Bantayan ang paghinga at pulso</li>
+                        <li><strong>6.</strong> Gawing CPR kung kailangan</li>
+                        <li><strong>7.</strong> Manatili sa tabi hanggang dumating ang tulong</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>💉 EpiPen Instructions</h3>
+                    <p><strong>Paano Gamitin ang Auto-Injector:</strong></p>
+                    <ul>
+                        <li>Tanggalin ang safety cap</li>
+                        <li>Itulak sa may hita (butas ng pantalon OK)</li>
+                        <li>Hawakan ng 3 seconds</li>
+                        <li>Masahihin ang area ng 10 seconds</li>
+                        <li>Tawagan ang emergency agad</li>
+                        <li>Maaaring kailangan ng 2nd dose pagkatapos ng 5-15 minuto</li>
+                    </ul>
+                </div>
+
+                <button class="emergency-btn" onclick="alert('Tatawagan mo na ba ang 911?\n\nEmergency: 911\nRed Cross: 143')">
+                    📞 Tawagan ang 911
+                </button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>⚕️ Para sa edukasyon lamang. Konsultahin ang doktor para sa medical advice.</p>
+            <p>© 2024 Filipino Anti-Allergy Guide</p>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Scroll to top of content
+            document.querySelector('.content').scrollTop = 0;
+        }
+
+        // Symptom checker toggle
+        function toggleSymptom(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+        }
+
+        // Analyze symptoms
+        function analyzeSymptoms() {
+            const checkboxes = document.querySelectorAll('.symptom-checker input[type="checkbox"]');
+            const checked = Array.from(checkboxes).filter(cb => cb.checked);
+            const resultBox = document.getElementById('symptomResult');
+            const resultText = document.getElementById('resultText');
+            
+            if (checked.length === 0) {
+                alert('Pumili muna ng kahit isang sintomas.');
+                return;
+            }
+            
+            let severity = 'banayad';
+            let recommendation = '';
+            
+            // Check for severe symptoms
+            const severeSymptoms = ['s4', 's5'];
+            const hasSevere = checked.some(cb => severeSymptoms.includes(cb.id));
+            
+            if (hasSevere) {
+                severity = 'malubha';
+                recommendation = '🚨 <strong>EMERGENCY:</strong> Kumunsulta agad sa doktor o pumunta sa emergency room. Ang mga sintomas mo ay maaaring maging seryoso.<br><br>Tawagan ang 911 o ang pinakamalapit na ospital.';
+            } else if (checked.length >= 3) {
+                severity = 'katamtaman';
+                recommendation = '⚠️ <strong>KATAMTAMAN:</strong> Mayroon kang ilang sintomas ng allergy. Inirerekomenda na kumonsulta sa doktor para sa tamang paggamot.<br><br>Samantala, maaari kang uminom ng antihistamine gaya ng Cetirizine o Loratadine. Basahin ang dosage sa pakete.';
+            } else {
+                severity = 'banayad';
+                recommendation = '✅ <strong>BANAYAD:</strong> Ang mga sintomas mo ay karaniwang banayad lamang. Maaari mong subukan ang:<br><br>• Antihistamine (Cetirizine, Loratadine)<br>• Iwasan ang mga allergen<br>• Manatili sa malinis na kapaligiran<br><br>Kung lumala pa, kumunsulta sa doktor.';
+            }
+            
+            resultText.innerHTML = recommendation;
+            resultBox.classList.add('show');
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Initialize - make sure home tab is active
+        window.addEventListener('load', function() {
+            document.querySelector('.tab').classList.add('active');
+        });
+    </script>
+</body>
+</html>
